@@ -11,20 +11,19 @@ import retrofit2.http.Path;
 
 public interface ApiService {
 
-    // 1. GET: Ambil semua data barang
+    // SESUAIKAN DENGAN app.get('/api/barang')
     @GET("api/barang")
     Call<List<Barang>> getSemuaBarang();
 
-    // 2. POST: Tambah data barang baru
+    // SESUAIKAN DENGAN app.post('/api/barang')
     @POST("api/barang")
     Call<Barang> tambahBarang(@Body Barang barang);
 
-    // 3. PUT: Update data barang berdasarkan ID
-    // {id} akan diisi dengan ID dari MongoDB
+    // SESUAIKAN DENGAN app.put('/api/barang/:id')
     @PUT("api/barang/{id}")
     Call<Barang> updateBarang(@Path("id") String id, @Body Barang barang);
 
-    // 4. DELETE: Hapus data barang berdasarkan ID
+    // SESUAIKAN DENGAN app.delete('/api/barang/:id')
     @DELETE("api/barang/{id}")
     Call<Void> hapusBarang(@Path("id") String id);
 }
